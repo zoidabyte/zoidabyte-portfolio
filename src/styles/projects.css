@@ -1,0 +1,220 @@
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 44px 0 34px;
+}
+
+.section-heading h2 {
+  margin: 0 0 13px;
+  font-size: clamp(50px, 7vw, 88px);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+
+.section-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.index-stamp {
+  flex: 0 0 74px;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  text-align: center;
+  font: 23px var(--mono);
+}
+
+.index-stamp small {
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: .1em;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.project-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--orange);
+  background: #1c231e;
+}
+
+.card-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #121713;
+}
+
+/* Keep each project's real aspect ratio instead of forcing a fixed crop. */
+.card-media > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: filter .2s ease;
+}
+
+.project-card:hover .card-media > img {
+  filter: saturate(1.08) brightness(1.04);
+}
+
+.card-id {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 7px 8px;
+  background: rgb(12 16 13 / 82%);
+  color: #e8ece3;
+  font-size: 8px;
+}
+
+.card-open {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #151914;
+  font-size: 17px;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.project-card:hover .card-open {
+  transform: translate(2px, -2px);
+  background: var(--orange-light);
+}
+
+.abstract-art {
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background:
+    linear-gradient(rgb(167 183 162 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(167 183 162 / 8%) 1px, transparent 1px),
+    #171e19;
+  background-size: 38px 38px;
+  color: var(--green);
+  text-align: center;
+}
+
+.abstract-art > span {
+  color: #a7b7a2;
+  font: clamp(54px, 8vw, 100px) var(--mono);
+  opacity: .48;
+}
+
+.abstract-art > b {
+  color: var(--orange);
+  font: 9px var(--mono);
+  letter-spacing: .16em;
+}
+
+.abstract-art > i {
+  color: #859184;
+  font: normal 8px var(--mono);
+  letter-spacing: .1em;
+}
+
+.card-body {
+  padding: 21px 22px 18px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.card-meta span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-meta span:last-child {
+  flex: 0 0 auto;
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+.card-body h3 {
+  margin: 16px 0 9px;
+  color: var(--white);
+  font-size: clamp(21px, 2.2vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.card-body > p {
+  margin: 0;
+  color: #b4beb1;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: #8b978a;
+  font-size: 8px;
+}
+
+.card-foot span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-foot span:last-child {
+  flex: 0 0 auto;
+  color: var(--orange);
+  white-space: nowrap;
+}

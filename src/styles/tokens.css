@@ -1,0 +1,20 @@
+:root {
+  font-family: 'Manrope', Arial, sans-serif;
+  color: #eeede5;
+  background: #111412;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #111412;
+  --bg-deep: #0b0e0c;
+  --panel: #191e1a;
+  --panel-raised: #202721;
+  --line: #343d35;
+  --line-strong: #566257;
+  --muted: #9da79b;
+  --soft: #c5ccc1;
+  --white: #eeede5;
+  --orange: #df8750;
+  --orange-light: #f0a16c;
+  --green: #a7b7a2;
+  --mono: 'DM Mono', monospace;
+}
