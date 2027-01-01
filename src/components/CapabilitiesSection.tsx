@@ -1,21 +1,50 @@
 import { SectionLabel } from "./SectionLabel";
 
-const capabilityGroups = [
+type Tool = { name: string; mark: string };
+type ToolGroup = { label: string; tools: Tool[] };
+
+const capabilityGroups: ToolGroup[] = [
   {
-    label: "01 / PROGRAMMING",
-    tools: "TypeScript · JavaScript · Python · C · C++ · Java"
+    label: "01 / PROGRAMMING LANGUAGES",
+    tools: [
+      { name: "TypeScript", mark: "TS" },
+      { name: "JavaScript", mark: "JS" },
+      { name: "Python", mark: "PY" },
+      { name: "C", mark: "C" },
+      { name: "C++", mark: "C++" },
+      { name: "Java", mark: "J" }
+    ]
   },
   {
     label: "02 / EMBEDDED & ROBOTICS",
-    tools: "Arduino · ESP32 · Raspberry Pi · OpenCV · Sensor integration"
+    tools: [
+      { name: "Arduino", mark: "A" },
+      { name: "ESP32", mark: "32" },
+      { name: "Raspberry Pi", mark: "π" },
+      { name: "OpenCV", mark: "CV" },
+      { name: "Sensor integration", mark: "S" }
+    ]
   },
   {
     label: "03 / WEB & APPLICATIONS",
-    tools: "React · Vite · Flask · Firebase · Firestore · Capacitor"
+    tools: [
+      { name: "React", mark: "R" },
+      { name: "Vite", mark: "V" },
+      { name: "Flask", mark: "F" },
+      { name: "Firebase", mark: "FB" },
+      { name: "Firestore", mark: "FS" },
+      { name: "Capacitor", mark: "C" }
+    ]
   },
   {
-    label: "04 / DESIGN & 3D",
-    tools: "Blender · Tinkercad · Unity · Roblox Studio · Canva"
+    label: "04 / ENGINES & TOOLS",
+    tools: [
+      { name: "Unity", mark: "U" },
+      { name: "Blender", mark: "B" },
+      { name: "Tinkercad", mark: "T" },
+      { name: "Roblox Studio", mark: "RB" },
+      { name: "Canva", mark: "CA" }
+    ]
   }
 ];
 
@@ -31,9 +60,16 @@ export function CapabilitiesSection() {
         </h2>
         <div className="cap-list">
           {capabilityGroups.map((group) => (
-            <div key={group.label}>
-              <span>{group.label}</span>
-              <p>{group.tools}</p>
+            <div className="cap-group" key={group.label}>
+              <span className="tool-group-label">{group.label}</span>
+              <div className="tool-grid">
+                {group.tools.map((tool) => (
+                  <div className="tool-item" key={tool.name}>
+                    <span className="tool-icon" aria-hidden="true">{tool.mark}</span>
+                    <span>{tool.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

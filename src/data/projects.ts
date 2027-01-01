@@ -34,11 +34,6 @@ export const projects: Project[] = [
     ],
     media: [
       {
-        src: "/portfolio-showcase/mover/media/received_1190160857312965.jpeg",
-        label: "System prototype",
-        alt: "M.O.V.E.R. moisture regulation system prototype"
-      },
-      {
         src: "/portfolio-showcase/mover/media/IMG20261212065706.jpg",
         label: "Prototype setup",
         alt: "M.O.V.E.R. prototype setup"
@@ -153,6 +148,7 @@ export const projects: Project[] = [
       "React 18", "Vite 5", "Tailwind CSS",
       "Vercel serverless functions", "Firebase", "Resend"
     ],
+    live: "https://pascian-comp-lab.vercel.app",
     media: []
   },
   {
@@ -171,6 +167,7 @@ export const projects: Project[] = [
       "Administrative dashboard and centralized presentation of laboratory information."
     ],
     stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    live: "https://sci-labs.vercel.app",
     media: []
   },
   {

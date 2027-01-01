@@ -17,18 +17,14 @@
 .intro h2 i,
 .cap-grid h2 i,
 .section-heading h2 i,
-.contact h2 i {
-  color: var(--orange);
-  font-style: normal;
-}
+.contact h2 i { color: var(--orange); font-style: normal; }
 
 .large-copy {
   margin: 0 0 22px;
-  color: #e0e5dc;
+  color: #e0e1e3;
   font-size: clamp(18px, 2vw, 22px);
   line-height: 1.6;
 }
-
 .muted-copy {
   max-width: 590px;
   margin: 0;
@@ -37,73 +33,127 @@
   line-height: 1.85;
 }
 
-.cap-grid {
-  margin-top: 54px;
+.cap-grid { margin-top: 54px; }
+.cap-grid h2 { position: sticky; top: 130px; align-self: start; }
+.cap-list { display: grid; gap: 16px; }
+.cap-group {
+  padding: 18px 0 21px;
+  border-top: 1px solid var(--line);
 }
-
-.cap-list > div {
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.cap-list > div:first-child {
-  padding-top: 0;
-}
-
-.cap-list span {
+.cap-group:last-child { border-bottom: 1px solid var(--line); }
+.tool-group-label {
+  display: block;
+  margin-bottom: 16px;
   color: var(--orange);
-  font: 8px var(--mono);
-  letter-spacing: .12em;
+  font-size: 8px;
 }
-
-.cap-list p {
-  margin: 9px 0 0;
-  color: #d4dbd1;
-  font-size: 15px;
-  line-height: 1.8;
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 12px;
+}
+.tool-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 8px 11px;
+  border: 1px solid transparent;
+  color: #d0d2d5;
+  text-align: center;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.tool-item:hover {
+  border-color: var(--line-strong);
+  background: rgb(255 255 255 / 2%);
+  transform: translateY(-2px);
+}
+.tool-icon {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #5a5e63;
+  color: var(--orange);
+  font: 11px var(--mono);
+  font-weight: 600;
+  letter-spacing: -.06em;
+}
+.tool-icon::before,
+.tool-icon::after {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  content: "";
+  border-color: var(--orange);
+}
+.tool-icon::before { top: -2px; left: -2px; border-top: 1px solid; border-left: 1px solid; }
+.tool-icon::after { right: -2px; bottom: -2px; border-right: 1px solid; border-bottom: 1px solid; }
+.tool-item > span:last-child {
+  max-width: 100%;
+  color: #c5c8cc;
+  font-size: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .contact-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 7vw;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 6vw;
   margin-top: 44px;
-  padding: 42px;
+  padding: clamp(26px, 4vw, 52px);
   border: 1px solid var(--line-strong);
-  background: linear-gradient(120deg, #1c241e, #151a17);
+  background:
+    linear-gradient(135deg, rgb(255 90 31 / 4%), transparent 42%),
+    linear-gradient(120deg, #202226, #191b1e);
 }
-
 .contact h2 {
   margin: 23px 0 0;
   font-size: clamp(48px, 6vw, 78px);
   line-height: .99;
   letter-spacing: -.075em;
 }
-
-.contact-links {
+.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.contact-link {
+  min-width: 0;
+  min-height: 106px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  color: var(--white);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.contact-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+  background: rgb(255 90 31 / 5%);
+}
+.contact-link.primary { border-color: rgb(255 90 31 / 55%); background: rgb(255 90 31 / 5%); }
+.contact-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 24px;
-}
-
-.contact-links a {
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
+  place-items: center;
+  border: 1px solid #555a60;
   color: var(--orange);
-  font: 9px var(--mono);
-  letter-spacing: .1em;
-  transition: color .18s ease;
+  font: 14px var(--mono);
+  font-weight: 600;
 }
-
-.contact-links a:hover {
-  color: var(--orange-light);
-}
-
-.contact-links small {
+.contact-copy { min-width: 0; display: block; }
+.contact-copy b { display: block; color: var(--white); font: 9px var(--mono); letter-spacing: .09em; }
+.contact-copy small {
   display: block;
-  margin-top: 8px;
+  margin-top: 7px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
+.contact-meta { display: block; margin-top: 22px; color: #858a90; font-size: 8px; }

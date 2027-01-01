@@ -19,7 +19,7 @@ export function ProjectGrid({ projects, onOpen }: ProjectGridProps) {
           </h2>
           <p>
             Research, robotics, applications, and interface concepts. Open a
-            project to inspect its implementation and supporting material.
+            project record to inspect its implementation, technical evidence, and media.
           </p>
         </div>
         <span className="index-stamp">
