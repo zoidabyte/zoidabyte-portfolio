@@ -1,21 +1,51 @@
 import { SectionLabel } from "./SectionLabel";
+import { BrandIcon } from "./BrandIcon";
 
-const capabilityGroups = [
+type Tool = { name: string; slug?: string };
+type ToolGroup = { label: string; tools: Tool[] };
+
+const capabilityGroups: ToolGroup[] = [
   {
-    label: "01 / PROGRAMMING",
-    tools: "TypeScript · JavaScript · Python · C · C++ · Java"
+    label: "01 / PROGRAMMING LANGUAGES",
+    tools: [
+      { name: "TypeScript", slug: "typescript" },
+      { name: "JavaScript", slug: "javascript" },
+      { name: "Python", slug: "python" },
+      { name: "C", slug: "c" },
+      { name: "C++", slug: "cplusplus" },
+      { name: "Java", slug: "java" }
+    ]
   },
   {
     label: "02 / EMBEDDED & ROBOTICS",
-    tools: "Arduino · ESP32 · Raspberry Pi · OpenCV · Sensor integration"
+    tools: [
+      { name: "Arduino", slug: "arduino" },
+      { name: "ESP32", slug: "espressif" },
+      { name: "Raspberry Pi", slug: "raspberrypi" },
+      { name: "OpenCV", slug: "opencv" },
+      { name: "Sensor integration" }
+    ]
   },
   {
     label: "03 / WEB & APPLICATIONS",
-    tools: "React · Vite · Flask · Firebase · Firestore · Capacitor"
+    tools: [
+      { name: "React", slug: "react" },
+      { name: "Vite", slug: "vite" },
+      { name: "Flask", slug: "flask" },
+      { name: "Firebase", slug: "firebase" },
+      { name: "Firestore" },
+      { name: "Capacitor", slug: "capacitor" }
+    ]
   },
   {
-    label: "04 / DESIGN & 3D",
-    tools: "Blender · Tinkercad · Unity · Roblox Studio · Canva"
+    label: "04 / ENGINES & TOOLS",
+    tools: [
+      { name: "Unity", slug: "unity" },
+      { name: "Blender", slug: "blender" },
+      { name: "Tinkercad" },
+      { name: "Roblox Studio", slug: "roblox" },
+      { name: "Canva", slug: "canva" }
+    ]
   }
 ];
 
@@ -31,9 +61,18 @@ export function CapabilitiesSection() {
         </h2>
         <div className="cap-list">
           {capabilityGroups.map((group) => (
-            <div key={group.label}>
-              <span>{group.label}</span>
-              <p>{group.tools}</p>
+            <div className="cap-group" key={group.label}>
+              <span className="tool-group-label">{group.label}</span>
+              <div className="tool-grid">
+                {group.tools.map((tool) => (
+                  <div className="tool-item" key={tool.name}>
+                    <span className="tool-icon">
+                      <BrandIcon name={tool.name} slug={tool.slug} />
+                    </span>
+                    <span className="tool-name">{tool.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>

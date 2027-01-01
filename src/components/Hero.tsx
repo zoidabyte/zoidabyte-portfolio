@@ -8,7 +8,8 @@ export function Hero() {
           <span className="live-dot" /> ENGINEERING / ROBOTICS / SOFTWARE
         </p>
         <h1 id="hero-title">
-          VICENTE<span>.</span>
+          <span>EISEN WEINS</span>
+          <span className="hero-name-accent">VICENTE<span>.</span></span>
         </h1>
         <p className="hero-lede">
           I build across robotics, embedded systems, and software — from the
@@ -30,24 +31,18 @@ export function Hero() {
       </div>
 
       <figure className="hero-portrait">
-        <div className="portrait-topline">
-          <span>FIELD PORTRAIT / 001</span>
-          <span>PROFILE</span>
-        </div>
-        <div className="portrait-frame">
-          <div className="portrait-crosshair portrait-crosshair-top" />
-          <div className="portrait-crosshair portrait-crosshair-bottom" />
-          <img
-            src="/images/eisen.png"
-            alt="Portrait of Vicente"
-            loading="eager"
-            decoding="async"
-          />
-          <span className="portrait-index">ZW—001</span>
-        </div>
+        <div className="portrait-crosshair portrait-crosshair-top" aria-hidden="true" />
+        <div className="portrait-crosshair portrait-crosshair-bottom" aria-hidden="true" />
+        <img
+          src="/images/eisen.png"
+          alt="Eisen Weins Vicente"
+          loading="eager"
+          decoding="async"
+        />
+        <span className="portrait-index">FIG. 01 / ZW—001</span>
         <figcaption>
           <span>ENGINEERING / PHILIPPINES</span>
-          <span>01 — 06</span>
+          <span>PROFILE RECORD</span>
         </figcaption>
       </figure>
 

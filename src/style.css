@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @import "./styles/tokens.css";
 @import "./styles/base.css";
@@ -8,3 +8,4 @@
 @import "./styles/projects.css";
 @import "./styles/modal.css";
 @import "./styles/responsive.css";
+@import "./styles/mobile-overrides.css";

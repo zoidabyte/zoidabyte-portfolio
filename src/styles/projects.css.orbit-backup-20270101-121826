@@ -1,0 +1,257 @@
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 44px 0 34px;
+}
+
+.section-heading h2 {
+  margin: 0 0 13px;
+  font-size: clamp(50px, 7vw, 88px);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+
+.section-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.index-stamp {
+  position: relative;
+  flex: 0 0 74px;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  text-align: center;
+  font: 23px var(--mono);
+}
+.index-stamp::before,
+.index-stamp::after {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  content: "";
+  border-color: var(--orange);
+}
+.index-stamp::before { top: -3px; left: -3px; border-top: 1px solid; border-left: 1px solid; }
+.index-stamp::after { right: -3px; bottom: -3px; border-right: 1px solid; border-bottom: 1px solid; }
+.index-stamp small { margin-top: 3px; font-size: 8px; letter-spacing: .1em; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  grid-column: span 2;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #1e2023, #191b1e);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.project-card:nth-child(4),
+.project-card:nth-child(5) { grid-column: span 3; }
+.project-card:nth-child(6) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  min-height: 250px;
+}
+
+.project-card::before,
+.project-card::after {
+  position: absolute;
+  z-index: 4;
+  width: 12px;
+  height: 12px;
+  content: "";
+  border-color: var(--orange);
+  opacity: .72;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.project-card::before { top: 7px; left: 7px; border-top: 1px solid; border-left: 1px solid; }
+.project-card::after { right: 7px; bottom: 7px; border-right: 1px solid; border-bottom: 1px solid; }
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--orange);
+  background: #222427;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 20%);
+}
+.project-card:hover::before,
+.project-card:hover::after { opacity: 1; }
+
+.card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #141619;
+}
+.project-card:nth-child(6) .card-media {
+  flex: 0 0 38%;
+  width: 38%;
+  min-height: 250px;
+  aspect-ratio: auto;
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.card-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: filter .25s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.project-card:hover .card-media > img { filter: saturate(1.08) brightness(1.04); transform: scale(1.025); }
+
+.card-id {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 7px 8px;
+  background: rgb(12 13 15 / 88%);
+  color: #f0f0ee;
+  font-size: 8px;
+}
+.card-open {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #151619;
+  font-size: 17px;
+  transition: background .18s ease, transform .18s ease;
+}
+.project-card:hover .card-open { transform: translate(2px, -2px); background: var(--orange-light); }
+
+.abstract-art {
+  position: relative;
+  min-height: 220px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background:
+    linear-gradient(rgb(210 214 220 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(210 214 220 / 8%) 1px, transparent 1px),
+    radial-gradient(ellipse at 52% 50%, #292c30, #17191c 72%);
+  background-size: 38px 38px, 38px 38px, auto;
+  color: #b8bdc3;
+  text-align: center;
+}
+.abstract-art > span { color: #aeb3b9; font: clamp(54px, 8vw, 100px) var(--mono); opacity: .42; }
+.abstract-art > b { color: var(--orange); font: 9px var(--mono); letter-spacing: .16em; }
+.abstract-art > i { color: #9da2a8; font: normal 8px var(--mono); letter-spacing: .1em; }
+
+.card-body { min-width: 0; padding: 21px 22px 18px; }
+.project-card:nth-child(6) .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 4vw, 46px); }
+
+.card-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.card-meta span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.card-meta span:last-child { flex: 0 0 auto; color: var(--orange); white-space: nowrap; }
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #c3c6cb;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+}
+.card-status::before { width: 6px; height: 6px; content: ""; background: var(--orange); }
+
+.card-body h3 {
+  margin: 14px 0 9px;
+  color: var(--white);
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.card-body > p { margin: 0; color: #c0c3c8; font-size: 13px; line-height: 1.75; }
+.card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: #989da3;
+  font-size: 8px;
+}
+.card-foot span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-foot span:last-child { flex: 0 0 auto; color: var(--orange); white-space: nowrap; }
+
+/* The original Safe to Spend export included an internal download-link placeholder in its bottom footer. */
+.card-media > img.safe-to-spend-image { object-position: center 38%; }
+
+
+/* FIG. 06 uses the same banner-above-content card anatomy as every other project. */
+.project-card:nth-child(6) {
+  grid-column: 2 / span 4;
+  flex-direction: column;
+  min-height: 0;
+}
+.project-card:nth-child(6) .card-media {
+  flex: initial;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-card:nth-child(6) .card-body {
+  flex: initial;
+  display: block;
+  padding: 21px 22px 18px;
+}
+.card-id--bench {
+  left: auto;
+  right: 54px;
+}
+.card-media > img.safe-to-spend-image {
+  object-fit: contain;
+  object-position: center;
+  background: #f2f2e9;
+  clip-path: inset(0 0 7% 0);
+}

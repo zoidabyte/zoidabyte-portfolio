@@ -17,10 +17,11 @@ export function MediaGallery({
 }: MediaGalleryProps) {
   const activeMedia = media[activeIndex];
   const poster = media.find((item) => item.kind !== "video")?.src;
+  const isSafeToSpend = activeMedia?.label === "Safe to spend";
 
   return (
     <aside className="modal-media" aria-label="Project media gallery">
-      <div className="main-image">
+      <div className={`main-image${isSafeToSpend ? " main-image--safe-to-spend" : ""}${activeMedia?.label === "Monitoring dashboard" ? " main-image--dashboard" : ""}`}>
         {activeMedia ? (
           activeMedia.kind === "video" ? (
             <video
@@ -48,28 +49,12 @@ export function MediaGallery({
           </div>
         )}
 
-        <span className="image-label">
-          {activeMedia?.label ?? "PROJECT RECORD"}
-        </span>
+        <span className="image-label">{activeMedia?.label ?? "PROJECT RECORD"}</span>
 
         {media.length > 1 && (
           <>
-            <button
-              className="image-prev"
-              type="button"
-              onClick={onPrevious}
-              aria-label="Previous image"
-            >
-              ←
-            </button>
-            <button
-              className="image-next"
-              type="button"
-              onClick={onNext}
-              aria-label="Next image"
-            >
-              →
-            </button>
+            <button className="image-prev" type="button" onClick={onPrevious} aria-label="Previous image">←</button>
+            <button className="image-next" type="button" onClick={onNext} aria-label="Next image">→</button>
           </>
         )}
       </div>
@@ -86,15 +71,11 @@ export function MediaGallery({
               aria-pressed={index === activeIndex}
             >
               {item.kind === "video" ? (
-                <span className="video-thumb" aria-hidden="true">
-                  ▶
-                </span>
+                <span className="video-thumb" aria-hidden="true">▶</span>
               ) : (
                 <img src={item.src} alt="" loading="lazy" />
               )}
-              <span className="thumb-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span className="thumb-number">{String(index + 1).padStart(2, "0")}</span>
             </button>
           ))}
         </div>

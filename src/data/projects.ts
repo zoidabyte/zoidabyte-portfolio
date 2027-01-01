@@ -35,13 +35,13 @@ export const projects: Project[] = [
     media: [
       {
         src: "/portfolio-showcase/mover/media/received_1190160857312965.jpeg",
-        label: "System prototype",
-        alt: "M.O.V.E.R. moisture regulation system prototype"
+        label: "Prototype setup",
+        alt: "M.O.V.E.R. moisture regulation hardware prototype"
       },
       {
         src: "/portfolio-showcase/mover/media/IMG20261212065706.jpg",
-        label: "Prototype setup",
-        alt: "M.O.V.E.R. prototype setup"
+        label: "NSTF-NCR 2026 research poster",
+        alt: "M.O.V.E.R. NSTF-NCR 2026 research poster"
       },
       {
         src: "/portfolio-showcase/mover/media/Screenshot_2026-11-30-22-29-29-89_99c04817c0de5652397fc8b56c3b3817.jpg",
@@ -121,11 +121,6 @@ export const projects: Project[] = [
         alt: "FLOODNAV robotics prototype"
       },
       {
-        src: "/portfolio-showcase/floodnav/media/IMG20261218192816.jpg",
-        label: "Field photograph",
-        alt: "FLOODNAV prototype in a field setting"
-      },
-      {
         src: "/portfolio-showcase/floodnav/media/received_2359336298163003.mp4",
         label: "Prototype video",
         alt: "FLOODNAV prototype video",
@@ -153,6 +148,7 @@ export const projects: Project[] = [
       "React 18", "Vite 5", "Tailwind CSS",
       "Vercel serverless functions", "Firebase", "Resend"
     ],
+    live: "https://pascian-comp-lab.vercel.app",
     media: []
   },
   {
@@ -171,6 +167,7 @@ export const projects: Project[] = [
       "Administrative dashboard and centralized presentation of laboratory information."
     ],
     stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    live: "https://sci-labs.vercel.app",
     media: []
   },
   {

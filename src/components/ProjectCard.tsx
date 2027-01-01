@@ -19,6 +19,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       <div className="card-media">
         {cardImage ? (
           <img
+            className={project.id === "02" && cardImage.label === "Safe to spend" ? "safe-to-spend-image" : undefined}
             src={cardImage.src}
             alt={cardImage.alt}
             loading="lazy"
@@ -31,10 +32,8 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
             <i>PROJECT RECORD / MEDIA NOT ATTACHED</i>
           </div>
         )}
-        <span className="card-id">PROJECT / {project.id}</span>
-        <span className="card-open" aria-hidden="true">
-          ↗
-        </span>
+        <span className={`card-id${project.id === "06" ? " card-id--bench" : ""}`}>FIG. {project.id}</span>
+        <span className="card-open" aria-hidden="true">↗</span>
       </div>
 
       <div className="card-body">
@@ -42,6 +41,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
           <span>{project.category}</span>
           <span>{project.year}</span>
         </div>
+        <span className="card-status">{project.status}</span>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
         <div className="card-foot">
