@@ -28,7 +28,6 @@ export function SiteHeader() {
     return () => {
       window.removeEventListener("scroll", updateScrollState);
       window.removeEventListener("resize", updateScrollState);
-      document.documentElement.style.removeProperty("--scroll-progress");
     };
   }, []);
 
@@ -87,7 +86,6 @@ export function SiteHeader() {
         >
           GITHUB <span aria-hidden="true">↗</span>
         </a>
-        <span className="header-progress" aria-hidden="true" />
       </header>
     </>
   );

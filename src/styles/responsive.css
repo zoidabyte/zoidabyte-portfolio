@@ -133,3 +133,15 @@
 @media (max-width: 380px) {
   .contact-links { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ORBIT REPAIR: contact wrapping */
+.contact-copy {
+  min-width: 0;
+}
+
+.contact-copy small {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
