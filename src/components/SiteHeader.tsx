@@ -13,11 +13,6 @@ export function SiteHeader() {
 
   useEffect(() => {
     const updateScrollState = () => {
-      const root = document.documentElement;
-      const scrollable = root.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      root.style.setProperty("--scroll-progress", `${Math.min(100, Math.max(0, progress))}%`);
-
       const marker = window.scrollY + Math.min(window.innerHeight * 0.32, 220);
       let current = "#about";
       for (const item of navItems) {
