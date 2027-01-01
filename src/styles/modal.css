@@ -237,3 +237,77 @@
 
 /* Trim the exported footer strip that contained an unfinished download-link placeholder. */
 .main-image--safe-to-spend > img { clip-path: inset(0 0 7% 0); }
+
+
+/* Prevent intrinsic content from widening the split modal or shifting it between tabs. */
+.modal-backdrop {
+  overflow: hidden;
+  min-width: 0;
+}
+.project-modal {
+  min-width: 0;
+  max-width: 100vw;
+  overflow: hidden;
+}
+.modal-head,
+.modal-layout,
+.modal-media,
+.modal-content,
+.detail-sections,
+.detail-block {
+  min-width: 0;
+  max-width: 100%;
+}
+.modal-layout {
+  width: 100%;
+  overflow: hidden;
+}
+.modal-content {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.detail-sections,
+.detail-block,
+.detail-block p,
+.detail-block li,
+.chips {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tab-switch {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.tab-switch::-webkit-scrollbar { display: none; }
+.thumbs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+.modal-content::-webkit-scrollbar,
+.thumbs::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.modal-content::-webkit-scrollbar-track,
+.thumbs::-webkit-scrollbar-track { background: #17191c; }
+.modal-content::-webkit-scrollbar-thumb,
+.thumbs::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 8px;
+  background: #4a5058;
+}
+.main-image--dashboard > img {
+  clip-path: inset(8% 0 0 0);
+  transform: translateY(-2%);
+}
+.main-image--safe-to-spend > img { clip-path: inset(0 0 7% 0); }
+@media (prefers-reduced-motion: reduce) {
+  .modal-ripple { display: none; }
+}

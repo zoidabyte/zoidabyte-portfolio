@@ -144,3 +144,17 @@ body::before {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Dark, thin scrollbars across the page and nested inspection panels. */
+html {
+  scrollbar-color: #4a5058 #17191c;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: #17191c; }
+*::-webkit-scrollbar-thumb {
+  border: 1px solid #17191c;
+  border-radius: 8px;
+  background: #4a5058;
+}

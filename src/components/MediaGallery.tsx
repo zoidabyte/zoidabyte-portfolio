@@ -21,7 +21,7 @@ export function MediaGallery({
 
   return (
     <aside className="modal-media" aria-label="Project media gallery">
-      <div className={`main-image${isSafeToSpend ? " main-image--safe-to-spend" : ""}`}>
+      <div className={`main-image${isSafeToSpend ? " main-image--safe-to-spend" : ""}${activeMedia?.label === "Monitoring dashboard" ? " main-image--dashboard" : ""}`}>
         {activeMedia ? (
           activeMedia.kind === "video" ? (
             <video

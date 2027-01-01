@@ -118,3 +118,18 @@
   .contact-links { grid-template-columns: minmax(0, 1fr); }
   .modal-kicker { flex-direction: column; gap: 4px; }
 }
+
+
+@media (max-width: 700px) {
+  .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 5px; }
+  .tool-item { min-height: 64px; padding: 6px 2px; gap: 4px; }
+  .tool-icon { width: 29px; height: 29px; }
+  .tool-brand-svg { width: 21px; height: 21px; }
+  .tool-item > span.tool-name:last-child { font-size: 8px; }
+  .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .contact-link.primary,
+  .contact-link:not(.primary) { grid-column: span 1; }
+}
+@media (max-width: 380px) {
+  .contact-links { grid-template-columns: minmax(0, 1fr); }
+}

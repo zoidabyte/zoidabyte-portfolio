@@ -32,7 +32,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
             <i>PROJECT RECORD / MEDIA NOT ATTACHED</i>
           </div>
         )}
-        <span className="card-id">FIG. {project.id}</span>
+        <span className={`card-id${project.id === "06" ? " card-id--bench" : ""}`}>FIG. {project.id}</span>
         <span className="card-open" aria-hidden="true">↗</span>
       </div>
 

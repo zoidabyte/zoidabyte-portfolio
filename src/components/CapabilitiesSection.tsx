@@ -1,49 +1,50 @@
 import { SectionLabel } from "./SectionLabel";
+import { BrandIcon } from "./BrandIcon";
 
-type Tool = { name: string; mark: string };
+type Tool = { name: string; slug?: string };
 type ToolGroup = { label: string; tools: Tool[] };
 
 const capabilityGroups: ToolGroup[] = [
   {
     label: "01 / PROGRAMMING LANGUAGES",
     tools: [
-      { name: "TypeScript", mark: "TS" },
-      { name: "JavaScript", mark: "JS" },
-      { name: "Python", mark: "PY" },
-      { name: "C", mark: "C" },
-      { name: "C++", mark: "C++" },
-      { name: "Java", mark: "J" }
+      { name: "TypeScript", slug: "typescript" },
+      { name: "JavaScript", slug: "javascript" },
+      { name: "Python", slug: "python" },
+      { name: "C", slug: "c" },
+      { name: "C++", slug: "cplusplus" },
+      { name: "Java", slug: "java" }
     ]
   },
   {
     label: "02 / EMBEDDED & ROBOTICS",
     tools: [
-      { name: "Arduino", mark: "A" },
-      { name: "ESP32", mark: "32" },
-      { name: "Raspberry Pi", mark: "π" },
-      { name: "OpenCV", mark: "CV" },
-      { name: "Sensor integration", mark: "S" }
+      { name: "Arduino", slug: "arduino" },
+      { name: "ESP32", slug: "espressif" },
+      { name: "Raspberry Pi", slug: "raspberrypi" },
+      { name: "OpenCV", slug: "opencv" },
+      { name: "Sensor integration" }
     ]
   },
   {
     label: "03 / WEB & APPLICATIONS",
     tools: [
-      { name: "React", mark: "R" },
-      { name: "Vite", mark: "V" },
-      { name: "Flask", mark: "F" },
-      { name: "Firebase", mark: "FB" },
-      { name: "Firestore", mark: "FS" },
-      { name: "Capacitor", mark: "C" }
+      { name: "React", slug: "react" },
+      { name: "Vite", slug: "vite" },
+      { name: "Flask", slug: "flask" },
+      { name: "Firebase", slug: "firebase" },
+      { name: "Firestore" },
+      { name: "Capacitor", slug: "capacitor" }
     ]
   },
   {
     label: "04 / ENGINES & TOOLS",
     tools: [
-      { name: "Unity", mark: "U" },
-      { name: "Blender", mark: "B" },
-      { name: "Tinkercad", mark: "T" },
-      { name: "Roblox Studio", mark: "RB" },
-      { name: "Canva", mark: "CA" }
+      { name: "Unity", slug: "unity" },
+      { name: "Blender", slug: "blender" },
+      { name: "Tinkercad" },
+      { name: "Roblox Studio", slug: "roblox" },
+      { name: "Canva", slug: "canva" }
     ]
   }
 ];
@@ -65,8 +66,10 @@ export function CapabilitiesSection() {
               <div className="tool-grid">
                 {group.tools.map((tool) => (
                   <div className="tool-item" key={tool.name}>
-                    <span className="tool-icon" aria-hidden="true">{tool.mark}</span>
-                    <span>{tool.name}</span>
+                    <span className="tool-icon">
+                      <BrandIcon name={tool.name} slug={tool.slug} />
+                    </span>
+                    <span className="tool-name">{tool.name}</span>
                   </div>
                 ))}
               </div>

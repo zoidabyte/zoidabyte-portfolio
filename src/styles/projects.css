@@ -224,3 +224,34 @@
 
 /* The original Safe to Spend export included an internal download-link placeholder in its bottom footer. */
 .card-media > img.safe-to-spend-image { object-position: center 38%; }
+
+
+/* FIG. 06 uses the same banner-above-content card anatomy as every other project. */
+.project-card:nth-child(6) {
+  grid-column: 2 / span 4;
+  flex-direction: column;
+  min-height: 0;
+}
+.project-card:nth-child(6) .card-media {
+  flex: initial;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-card:nth-child(6) .card-body {
+  flex: initial;
+  display: block;
+  padding: 21px 22px 18px;
+}
+.card-id--bench {
+  left: auto;
+  right: 54px;
+}
+.card-media > img.safe-to-spend-image {
+  object-fit: contain;
+  object-position: center;
+  background: #f2f2e9;
+  clip-path: inset(0 0 7% 0);
+}
