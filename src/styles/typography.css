@@ -1,0 +1,33 @@
+/* Tektur for headings. Imported last so it wins over per-section rules.
+   Body copy stays Space Grotesk and metadata stays IBM Plex Mono. */
+:root { --display: 'Tektur', 'Space Grotesk', Arial, sans-serif; }
+
+h1, h2, h3,
+.modal-heading > b { font-family: var(--display); }
+
+/* The old tight tracking was tuned for Space Grotesk and collides in Tektur. */
+.hero h1,
+.intro h2,
+.cap-grid h2,
+.section-heading h2,
+.contact h2,
+.card-body h3,
+.modal-content h2,
+.modal-heading > b,
+.rx-panel h3 { letter-spacing: -.015em; }
+
+/* Tektur is wider than Space Grotesk, so the large sizes come down a little. */
+.hero h1 { font-size: clamp(48px, 5.8vw, 90px); line-height: .98; }
+.section-heading h2 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.05; }
+.intro h2, .cap-grid h2 { font-size: clamp(38px, 4.2vw, 58px); }
+.contact h2 { font-size: clamp(40px, 5vw, 66px); }
+
+@media (max-width: 700px) {
+  .hero h1 { font-size: clamp(30px, 8.6vw, 46px); line-height: 1; }
+  .section-heading h2 { font-size: clamp(30px, 8.5vw, 52px); }
+  .intro h2, .cap-grid h2, .contact h2 { font-size: clamp(34px, 9.4vw, 50px); }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 30px; }
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SectionLabel } from "./SectionLabel";
 
 type RecognitionResult = {
   context: string;
@@ -129,11 +130,11 @@ const competitionRecords: CompetitionRecord[] = [
 ];
 
 type Affiliation = {
-  id: "hack-club" | "isyc" | "google-developer-groups";
+  id: string;
   name: string;
   status: string;
   detail: string;
-  mark: "hack" | "isyc" | "google";
+  mark: string;
   website?: string;
 };
 
@@ -143,7 +144,7 @@ const affiliations: Affiliation[] = [
     name: "Hack Club",
     status: "Accepted member",
     detail: "Membership acceptance confirmed.",
-    mark: "hack",
+    mark: "H",
     website: "https://hackclub.com/"
   },
   {
@@ -151,7 +152,7 @@ const affiliations: Affiliation[] = [
     name: "ISYC",
     status: "Confirmed member",
     detail: "Membership confirmed via acceptance email.",
-    mark: "isyc"
+    mark: "✳"
   },
   {
     id: "google-developer-groups",
@@ -159,42 +160,15 @@ const affiliations: Affiliation[] = [
     status: "Community participant",
     detail:
       "Community welcome received. Local chapter membership has not been confirmed, so this is listed as community participation rather than chapter membership.",
-    mark: "google",
+    mark: "G",
     website: "https://gdg.community.dev/"
   }
 ];
 
-function AffiliationMark({ mark }: { mark: Affiliation["mark"] }) {
-  if (mark === "hack") {
-    return <span className="recognition-mark-hack">H</span>;
-  }
-
-  if (mark === "isyc") {
-    return (
-      <svg className="recognition-mark-isyc" viewBox="0 0 48 48" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, index) => (
-          <ellipse
-            key={index}
-            cx="24"
-            cy="9"
-            rx="5.2"
-            ry="7.2"
-            transform={`rotate(${index * 45} 24 24)`}
-          />
-        ))}
-        <circle cx="24" cy="24" r="4.2" />
-      </svg>
-    );
-  }
-
-  return <span className="recognition-mark-google">G</span>;
-}
-
-function ExternalLinkMark() {
+function ExternalIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M14 4h6v6M20 4l-9 9" />
-      <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+      <path d="M11 5H4v15h15v-7M14 4h6v6M20 4l-9 9" />
     </svg>
   );
 }
@@ -209,12 +183,6 @@ export function RecognitionSection() {
 
   const allCompetitionsOpen =
     openCompetitions.size === competitionRecords.length;
-
-  const setAllCompetitionsOpen = (open: boolean) => {
-    setOpenCompetitions(
-      open ? new Set(competitionRecords.map((record) => record.id)) : new Set()
-    );
-  };
 
   const toggleCompetition = (id: string) => {
     setOpenCompetitions((current) => {
@@ -235,193 +203,152 @@ export function RecognitionSection() {
   };
 
   return (
-    <section className="recognition-section section-wrap" id="recognition">
-      <span className="recognition-crosshair recognition-crosshair--left" aria-hidden="true">+</span>
-      <span className="recognition-crosshair recognition-crosshair--right" aria-hidden="true">+</span>
+    <section className="recognition-section section-wrap" id="recognition" aria-labelledby="recognition-title">
+        <SectionLabel number="03">EXPERIENCE INDEX / RECOGNITION &amp; COMMUNITY</SectionLabel>
 
-      <div className="recognition-topline">
-        <div className="recognition-section-index">
-          <span className="recognition-orange-square" aria-hidden="true" />
-          <span>03 / EXPERIENCE INDEX</span>
-        </div>
-        <span className="recognition-topline-rule" aria-hidden="true" />
-        <span className="recognition-period">RECORDS <b>•</b> 2025—2027</span>
-      </div>
-
-      <header className="recognition-heading">
-        <h2>
-          Recognition & <i>Affiliations.</i>
-        </h2>
-        <p>
-          Competitions, awards, and communities that have shaped my journey in technology.
-        </p>
-      </header>
-
-      <div className="recognition-divider" aria-hidden="true">
-        <span />
-      </div>
-
-      <div className="recognition-grid">
-        <section
-          className="recognition-panel recognition-panel--competitions"
-          aria-labelledby="competition-panel-title"
-        >
-          <div className="recognition-panel-kicker">
-            <span className="recognition-panel-label">01 / COMPETITIONS & RECOGNITION</span>
-            <span className="recognition-record-count">
-              {String(competitionRecords.length).padStart(2, "0")} RECORDS
-            </span>
+        <div className="section-heading">
+          <div>
+            <h2 id="recognition-title">
+              Recognition &amp; <i>Affiliations.</i>
+            </h2>
+            <p>
+              Competitions, awards, and communities that have shaped my journey in technology.
+            </p>
           </div>
+        </div>
 
-          <div className="recognition-panel-heading">
-            <div>
-              <h3 id="competition-panel-title">Competitive Record</h3>
+        <div className="rx-grid">
+          <section className="rx-panel rx-panel--competitions" aria-labelledby="competition-panel-title">
+            <div className="rx-kicker">
+              <span>01 / COMPETITIONS &amp; RECOGNITION</span>
+              <span className="rx-count">
+                {String(competitionRecords.length).padStart(2, "0")} RECORDS
+              </span>
+            </div>
+            <h3 id="competition-panel-title">Competitive Record</h3>
+            <div className="rx-desc">
               <p>A timeline of major competitions and achievements.</p>
             </div>
-            <span className="recognition-hatch" aria-hidden="true" />
-          </div>
 
-          <div className="recognition-accordion-list">
-            {competitionRecords.map((record, index) => {
-              const isOpen = openCompetitions.has(record.id);
-              const panelId = `competition-details-${record.id}`;
-
-              return (
-                <div className="recognition-accordion-item" key={record.id}>
-                  <button
-                    className={`recognition-accordion-trigger${isOpen ? " is-open" : ""}`}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleCompetition(record.id)}
-                  >
-                    <span className="recognition-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <strong className="recognition-competition-name">{record.name}</strong>
-                    <span className="recognition-competition-date">{record.date}</span>
-                    <span className="recognition-trigger-symbol" aria-hidden="true">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-
-                  <div
-                    className="recognition-accordion-panel"
-                    id={panelId}
-                    hidden={!isOpen}
-                  >
-                    <ul className="recognition-results">
-                      {record.results.map((result, resultIndex) => (
-                        <li key={`${record.id}-${resultIndex}`}>
-                          <span className="recognition-result-context">{result.context}</span>
-                          <span className="recognition-result-copy">
-                            <strong>{result.project}</strong>
-                            <small>{result.recognition}</small>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+            <div className="rx-list">
+              {competitionRecords.map((record, index) => {
+                const isOpen = openCompetitions.has(record.id);
+                const panelId = `competition-details-${record.id}`;
+                return (
+                  <div className={`rx-item${isOpen ? " is-open" : ""}`} key={record.id}>
+                    <button
+                      className="rx-row"
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleCompetition(record.id)}
+                    >
+                      <span className="rx-index">{String(index + 1).padStart(2, "0")}</span>
+                      <strong>{record.name}</strong>
+                      <span className="rx-date">{record.date}</span>
+                      <span className="rx-symbol" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                    </button>
+                    <div className="rx-details" id={panelId} hidden={!isOpen}>
+                      <ul>
+                        {record.results.map((result, i) => (
+                          <li key={`${record.id}-${i}`}>
+                            <span className="rx-context">{result.context}</span>
+                            <span>
+                              <strong>{result.project}</strong>
+                              <small>{result.recognition}</small>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-          <div className="recognition-panel-footer">
-            <button
-              className="recognition-text-action"
-              type="button"
-              aria-pressed={allCompetitionsOpen}
-              onClick={() => setAllCompetitionsOpen(!allCompetitionsOpen)}
-            >
-              {allCompetitionsOpen ? "COLLAPSE ALL" : "EXPAND ALL"}
-              <span aria-hidden="true">{allCompetitionsOpen ? "−" : "›"}</span>
-            </button>
-            <button
-              className="recognition-text-action recognition-archive-action"
-              type="button"
-              onClick={() => setAllCompetitionsOpen(true)}
-            >
-              VIEW FULL ARCHIVE <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </section>
+            <div className="rx-actions">
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenCompetitions(
+                    allCompetitionsOpen
+                      ? new Set()
+                      : new Set(competitionRecords.map((record) => record.id))
+                  )
+                }
+              >
+                {allCompetitionsOpen ? "COLLAPSE ALL" : "EXPAND ALL"}
+                <span aria-hidden="true">{allCompetitionsOpen ? "−" : "›"}</span>
+              </button>
+              <span className="rx-archive">FULL COMPETITION RECORD</span>
+            </div>
+          </section>
 
-        <section
-          className="recognition-panel recognition-panel--affiliations"
-          aria-labelledby="affiliations-panel-title"
-        >
-          <div className="recognition-panel-kicker">
-            <span className="recognition-panel-label">02 / AFFILIATIONS & COMMUNITY</span>
-            <span className="recognition-hatch" aria-hidden="true" />
-          </div>
-
-          <div className="recognition-panel-heading">
-            <div>
-              <h3 id="affiliations-panel-title">Communities & Networks</h3>
+          <section className="rx-panel rx-panel--affiliations" aria-labelledby="affiliations-panel-title">
+            <div className="rx-kicker">
+              <span>02 / AFFILIATIONS &amp; COMMUNITY</span>
+            </div>
+            <h3 id="affiliations-panel-title">Communities &amp; Networks</h3>
+            <div className="rx-desc">
               <p>Organizations and communities I’m part of.</p>
             </div>
-          </div>
 
-          <div className="recognition-affiliation-list">
-            {affiliations.map((affiliation) => {
-              const isOpen = openAffiliations.has(affiliation.id);
-              const panelId = `affiliation-details-${affiliation.id}`;
-
-              return (
-                <div className="recognition-affiliation-item" key={affiliation.id}>
-                  <button
-                    className={`recognition-affiliation-trigger${isOpen ? " is-open" : ""}`}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleAffiliation(affiliation.id)}
-                  >
-                    <span className="recognition-affiliation-mark" aria-hidden="true">
-                      <AffiliationMark mark={affiliation.mark} />
-                    </span>
-                    <span className="recognition-affiliation-copy">
-                      <strong>{affiliation.name}</strong>
-                      <small>{affiliation.status}</small>
-                    </span>
-                    <span className="recognition-external-mark"><ExternalLinkMark /></span>
-                  </button>
-
-                  <div
-                    className="recognition-affiliation-details"
-                    id={panelId}
-                    hidden={!isOpen}
-                  >
-                    <p>{affiliation.detail}</p>
-                    {affiliation.website && (
-                      <a href={affiliation.website} target="_blank" rel="noreferrer">
-                        ORGANIZATION WEBSITE <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
+            <div className="rx-affiliations">
+              {affiliations.map((affiliation) => {
+                const isOpen = openAffiliations.has(affiliation.id);
+                const panelId = `affiliation-details-${affiliation.id}`;
+                return (
+                  <div className={`rx-item${isOpen ? " is-open" : ""}`} key={affiliation.id}>
+                    <div className="rx-aff-row">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggleAffiliation(affiliation.id)}
+                      >
+                        <span className={`rx-mark rx-mark--${affiliation.id}`} aria-hidden="true">
+                          {affiliation.mark}
+                        </span>
+                        <span>
+                          <strong>{affiliation.name}</strong>
+                          <small>{affiliation.status}</small>
+                        </span>
+                      </button>
+                      {affiliation.website ? (
+                        <a
+                          className="rx-external"
+                          href={affiliation.website}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${affiliation.name} website`}
+                        >
+                          <ExternalIcon />
+                        </a>
+                      ) : (
+                        <span className="rx-external is-disabled" title="No verified website">
+                          <ExternalIcon />
+                        </span>
+                      )}
+                    </div>
+                    <div className="rx-details" id={panelId} hidden={!isOpen}>
+                      <p>{affiliation.detail}</p>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-          <div className="recognition-community-note">
-            <svg viewBox="0 0 32 28" aria-hidden="true">
-              <circle cx="11" cy="7" r="4" />
-              <circle cx="23" cy="9" r="3.2" />
-              <path d="M2.5 24c0-5 3.5-8 8.5-8s8.5 3 8.5 8M19 17c4.8-.7 8.6 2.1 9 6.2" />
-            </svg>
-            <p>Building connections. Growing together.</p>
-          </div>
-        </section>
-      </div>
-
-      <div className="recognition-technical-footer" aria-hidden="true">
-        <span>FIG. 03 / RECOGNITION & AFFILIATIONS</span>
-        <span className="recognition-ruler" />
-        <span className="recognition-footer-brand">
-          <i /> EWV PORTFOLIO <b>///</b>
-        </span>
-      </div>
+            <div className="rx-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="3" />
+                <circle cx="5" cy="10" r="2" />
+                <circle cx="19" cy="10" r="2" />
+                <path d="M7 19c0-7 10-7 10 0M1 18c0-4 3-5 6-4M23 18c0-4-3-5-6-4" />
+              </svg>
+              <p>Building connections. Growing together.</p>
+            </div>
+          </section>
+        </div>
     </section>
   );
 }
