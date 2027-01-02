@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { SectionLabel } from "./SectionLabel";
 
 type RecognitionResult = {
   context: string;
@@ -130,11 +129,11 @@ const competitionRecords: CompetitionRecord[] = [
 ];
 
 type Affiliation = {
-  id: string;
+  id: "hack-club" | "isyc" | "google-developer-groups";
   name: string;
   status: string;
   detail: string;
-  mark: string;
+  mark: "hack" | "isyc" | "google";
   website?: string;
 };
 
@@ -144,7 +143,7 @@ const affiliations: Affiliation[] = [
     name: "Hack Club",
     status: "Accepted member",
     detail: "Membership acceptance confirmed.",
-    mark: "H",
+    mark: "hack",
     website: "https://hackclub.com/"
   },
   {
@@ -152,7 +151,7 @@ const affiliations: Affiliation[] = [
     name: "ISYC",
     status: "Confirmed member",
     detail: "Membership confirmed via acceptance email.",
-    mark: "✳"
+    mark: "isyc"
   },
   {
     id: "google-developer-groups",
@@ -160,10 +159,45 @@ const affiliations: Affiliation[] = [
     status: "Community participant",
     detail:
       "Community welcome received. Local chapter membership has not been confirmed, so this is listed as community participation rather than chapter membership.",
-    mark: "G",
+    mark: "google",
     website: "https://gdg.community.dev/"
   }
 ];
+
+function AffiliationMark({ mark }: { mark: Affiliation["mark"] }) {
+  if (mark === "hack") {
+    return <span className="recognition-mark-hack">H</span>;
+  }
+
+  if (mark === "isyc") {
+    return (
+      <svg className="recognition-mark-isyc" viewBox="0 0 48 48" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, index) => (
+          <ellipse
+            key={index}
+            cx="24"
+            cy="9"
+            rx="5.2"
+            ry="7.2"
+            transform={`rotate(${index * 45} 24 24)`}
+          />
+        ))}
+        <circle cx="24" cy="24" r="4.2" />
+      </svg>
+    );
+  }
+
+  return <span className="recognition-mark-google">G</span>;
+}
+
+function ExternalLinkMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 4h6v6M20 4l-9 9" />
+      <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+    </svg>
+  );
+}
 
 export function RecognitionSection() {
   const [openCompetitions, setOpenCompetitions] = useState<Set<string>>(
@@ -175,6 +209,12 @@ export function RecognitionSection() {
 
   const allCompetitionsOpen =
     openCompetitions.size === competitionRecords.length;
+
+  const setAllCompetitionsOpen = (open: boolean) => {
+    setOpenCompetitions(
+      open ? new Set(competitionRecords.map((record) => record.id)) : new Set()
+    );
+  };
 
   const toggleCompetition = (id: string) => {
     setOpenCompetitions((current) => {
@@ -196,27 +236,38 @@ export function RecognitionSection() {
 
   return (
     <section className="recognition-section section-wrap" id="recognition">
-      <SectionLabel number="03">EXPERIENCE INDEX / RECOGNITION & COMMUNITY</SectionLabel>
+      <span className="recognition-crosshair recognition-crosshair--left" aria-hidden="true">+</span>
+      <span className="recognition-crosshair recognition-crosshair--right" aria-hidden="true">+</span>
 
-      <div className="recognition-heading">
-        <div>
-          <h2>
-            Recognition & <i>Affiliations.</i>
-          </h2>
-          <p>
-            Competitive milestones, awards, and communities that have shaped
-            my work in technology.
-          </p>
+      <div className="recognition-topline">
+        <div className="recognition-section-index">
+          <span className="recognition-orange-square" aria-hidden="true" />
+          <span>03 / EXPERIENCE INDEX</span>
         </div>
-        <span className="recognition-period">
-          RECORDS <b>•</b> 2025—2027
-        </span>
+        <span className="recognition-topline-rule" aria-hidden="true" />
+        <span className="recognition-period">RECORDS <b>•</b> 2025—2027</span>
+      </div>
+
+      <header className="recognition-heading">
+        <h2>
+          Recognition & <i>Affiliations.</i>
+        </h2>
+        <p>
+          Competitions, awards, and communities that have shaped my journey in technology.
+        </p>
+      </header>
+
+      <div className="recognition-divider" aria-hidden="true">
+        <span />
       </div>
 
       <div className="recognition-grid">
-        <section className="recognition-panel recognition-panel--competitions" aria-labelledby="competition-panel-title">
+        <section
+          className="recognition-panel recognition-panel--competitions"
+          aria-labelledby="competition-panel-title"
+        >
           <div className="recognition-panel-kicker">
-            <span>01 / COMPETITIONS & RECOGNITION</span>
+            <span className="recognition-panel-label">01 / COMPETITIONS & RECOGNITION</span>
             <span className="recognition-record-count">
               {String(competitionRecords.length).padStart(2, "0")} RECORDS
             </span>
@@ -247,10 +298,8 @@ export function RecognitionSection() {
                     <span className="recognition-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="recognition-trigger-copy">
-                      <strong>{record.name}</strong>
-                      <small>{record.date}</small>
-                    </span>
+                    <strong className="recognition-competition-name">{record.name}</strong>
+                    <span className="recognition-competition-date">{record.date}</span>
                     <span className="recognition-trigger-symbol" aria-hidden="true">
                       {isOpen ? "−" : "+"}
                     </span>
@@ -264,9 +313,7 @@ export function RecognitionSection() {
                     <ul className="recognition-results">
                       {record.results.map((result, resultIndex) => (
                         <li key={`${record.id}-${resultIndex}`}>
-                          <span className="recognition-result-context">
-                            {result.context}
-                          </span>
+                          <span className="recognition-result-context">{result.context}</span>
                           <span className="recognition-result-copy">
                             <strong>{result.project}</strong>
                             <small>{result.recognition}</small>
@@ -285,24 +332,27 @@ export function RecognitionSection() {
               className="recognition-text-action"
               type="button"
               aria-pressed={allCompetitionsOpen}
-              onClick={() =>
-                setOpenCompetitions(
-                  allCompetitionsOpen
-                    ? new Set()
-                    : new Set(competitionRecords.map((record) => record.id))
-                )
-              }
+              onClick={() => setAllCompetitionsOpen(!allCompetitionsOpen)}
             >
               {allCompetitionsOpen ? "COLLAPSE ALL" : "EXPAND ALL"}
               <span aria-hidden="true">{allCompetitionsOpen ? "−" : "›"}</span>
             </button>
-            <span className="recognition-archive-note">FULL COMPETITION RECORD</span>
+            <button
+              className="recognition-text-action recognition-archive-action"
+              type="button"
+              onClick={() => setAllCompetitionsOpen(true)}
+            >
+              VIEW FULL ARCHIVE <span aria-hidden="true">↗</span>
+            </button>
           </div>
         </section>
 
-        <section className="recognition-panel recognition-panel--affiliations" aria-labelledby="affiliations-panel-title">
+        <section
+          className="recognition-panel recognition-panel--affiliations"
+          aria-labelledby="affiliations-panel-title"
+        >
           <div className="recognition-panel-kicker">
-            <span>02 / AFFILIATIONS & COMMUNITY</span>
+            <span className="recognition-panel-label">02 / AFFILIATIONS & COMMUNITY</span>
             <span className="recognition-hatch" aria-hidden="true" />
           </div>
 
@@ -327,19 +377,14 @@ export function RecognitionSection() {
                     aria-controls={panelId}
                     onClick={() => toggleAffiliation(affiliation.id)}
                   >
-                    <span
-                      className={`recognition-affiliation-mark recognition-affiliation-mark--${affiliation.id}`}
-                      aria-hidden="true"
-                    >
-                      {affiliation.mark}
+                    <span className="recognition-affiliation-mark" aria-hidden="true">
+                      <AffiliationMark mark={affiliation.mark} />
                     </span>
                     <span className="recognition-affiliation-copy">
                       <strong>{affiliation.name}</strong>
                       <small>{affiliation.status}</small>
                     </span>
-                    <span className="recognition-trigger-symbol" aria-hidden="true">
-                      {isOpen ? "−" : "+"}
-                    </span>
+                    <span className="recognition-external-mark"><ExternalLinkMark /></span>
                   </button>
 
                   <div
@@ -360,7 +405,11 @@ export function RecognitionSection() {
           </div>
 
           <div className="recognition-community-note">
-            <span aria-hidden="true">◎</span>
+            <svg viewBox="0 0 32 28" aria-hidden="true">
+              <circle cx="11" cy="7" r="4" />
+              <circle cx="23" cy="9" r="3.2" />
+              <path d="M2.5 24c0-5 3.5-8 8.5-8s8.5 3 8.5 8M19 17c4.8-.7 8.6 2.1 9 6.2" />
+            </svg>
             <p>Building connections. Growing together.</p>
           </div>
         </section>
@@ -369,7 +418,9 @@ export function RecognitionSection() {
       <div className="recognition-technical-footer" aria-hidden="true">
         <span>FIG. 03 / RECOGNITION & AFFILIATIONS</span>
         <span className="recognition-ruler" />
-        <span>EWV PORTFOLIO <b>///</b></span>
+        <span className="recognition-footer-brand">
+          <i /> EWV PORTFOLIO <b>///</b>
+        </span>
       </div>
     </section>
   );
