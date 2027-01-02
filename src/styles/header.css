@@ -8,7 +8,7 @@
   background: var(--bg-deep);
   color: #858a90;
   border-bottom: 1px solid #2a2d31;
-  font: 9px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
 }
 
@@ -64,7 +64,7 @@
   display: block;
   margin-top: 4px;
   color: var(--muted);
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .11em;
 }
 
@@ -78,7 +78,7 @@
 .header-index {
   position: relative;
   color: #c0c3c7;
-  font: 10px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
   transition: color .18s ease;
 }

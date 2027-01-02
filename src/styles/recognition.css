@@ -34,7 +34,7 @@
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font: 8px/1.6 var(--mono);
+  font: 11px/1.6 var(--mono);
   letter-spacing: .1em;
 }
 .rx-count { color: var(--orange); white-space: nowrap; }
@@ -60,9 +60,9 @@
   min-height: 52px;
   padding: 10px 2px;
 }
-.rx-index { color: var(--orange); font: 10px var(--mono); }
+.rx-index { color: var(--orange); font: 11px var(--mono); }
 .rx-row strong { color: var(--white); font-size: 14px; font-weight: 500; }
-.rx-date { color: var(--muted); font: 9px var(--mono); letter-spacing: .06em; }
+.rx-date { color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; }
 .rx-symbol { color: var(--orange); font: 16px var(--mono); text-align: center; }
 .rx-row:hover strong, .rx-aff-row button:hover strong { color: var(--orange-light); }
 
@@ -72,7 +72,7 @@
 .rx-details li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
 .rx-details strong, .rx-details small { display: block; font-size: inherit; }
 .rx-details strong { color: var(--soft); font-weight: 600; }
-.rx-context { padding-top: 2px; color: var(--orange-light); font: 8px/1.8 var(--mono); letter-spacing: .07em; }
+.rx-context { padding-top: 2px; color: var(--orange-light); font: 11px/1.8 var(--mono); letter-spacing: .07em; }
 
 .rx-actions {
   display: flex;
@@ -80,7 +80,7 @@
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
 }
 .rx-actions button { display: flex; gap: 7px; color: var(--orange); font: inherit; letter-spacing: inherit; }

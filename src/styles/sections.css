@@ -45,7 +45,7 @@
   display: block;
   margin-bottom: 16px;
   color: var(--orange);
-  font-size: 8px;
+  font-size: 11px;
 }
 .tool-grid {
   display: grid;
@@ -94,7 +94,7 @@
 .tool-item > span:last-child {
   max-width: 100%;
   color: #c5c8cc;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -146,17 +146,17 @@
   font-weight: 600;
 }
 .contact-copy { min-width: 0; display: block; }
-.contact-copy b { display: block; color: var(--white); font: 9px var(--mono); letter-spacing: .09em; }
+.contact-copy b { display: block; color: var(--white); font: 11px var(--mono); letter-spacing: .09em; }
 .contact-copy small {
   display: block;
   margin-top: 7px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.contact-meta { display: block; margin-top: 22px; color: #858a90; font-size: 8px; }
+.contact-meta { display: block; margin-top: 22px; color: #858a90; font-size: 11px; }
 
 
 /* Compact brand-icon system: clear silhouettes, controlled whitespace, no oversized monogram tiles. */
@@ -196,7 +196,7 @@
   display: block;
   max-width: 100%;
   color: #c9cbd0;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;

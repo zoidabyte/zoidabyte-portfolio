@@ -59,7 +59,7 @@
   padding: 15px 18px;
   background: var(--orange);
   color: #171719;
-  font: 10px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .08em;
   transition: background .18s ease, transform .18s ease;
 }
@@ -68,7 +68,7 @@
 
 .text-link {
   color: var(--muted);
-  font: 10px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
   transition: color .18s ease;
 }
@@ -79,7 +79,7 @@
   padding: 7px 9px;
   color: #bdc0c4;
   border: 1px solid #474b50;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .hero-portrait {
@@ -152,7 +152,7 @@
   justify-content: space-between;
   gap: 12px;
   color: #b2b5ba;
-  font-size: 8px;
+  font-size: 11px;
   pointer-events: none;
 }
 
@@ -164,7 +164,7 @@
   padding: 6px 8px;
   background: rgb(16 17 19 / 78%);
   color: var(--orange-light);
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
 }
 
@@ -178,7 +178,7 @@
   justify-content: space-between;
   gap: 18px;
   color: #858a90;
-  font-size: 8px;
+  font-size: 11px;
 }
 .hero-bottom a:hover { color: var(--orange-light); }
 

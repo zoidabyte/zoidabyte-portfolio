@@ -21,7 +21,7 @@
     position: relative;
     z-index: 2;
     max-width: 58%;
-    font-size: clamp(7px, 1.8vw, 10px);
+    font-size: 11px;
     line-height: 1.5;
   }
 
@@ -80,7 +80,7 @@
     right: -1%;
     z-index: 3;
     padding: 5px 6px;
-    font-size: clamp(6px, 1.55vw, 8px);
+    font-size: 11px;
     white-space: nowrap;
   }
 
@@ -92,7 +92,7 @@
     display: block;
     overflow: hidden;
     color: #b2b5ba;
-    font-size: clamp(6px, 1.5vw, 8px);
+    font-size: 11px;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
@@ -172,9 +172,36 @@
     width: 42%;
     height: 225px;
   }
-  .hero-portrait .portrait-index { font-size: 6px; }
-  .hero-portrait figcaption { font-size: 6px; }
+  .hero-portrait .portrait-index { font-size: 11px; }
+  .hero-portrait figcaption { font-size: 11px; }
   .project-modal__details, .project-detail__body, .project-details {
     padding-right: .9rem; padding-left: .9rem;
   }
+}
+
+/* Phone hero: reserve the portrait's height so the paragraph never runs under it. */
+@media (max-width: 700px) {
+  .hero { --portrait-top: 84px; --portrait-h: clamp(250px, 70vw, 340px); }
+  .hero .eyebrow { max-width: 55%; }
+  .hero-portrait { top: var(--portrait-top); height: var(--portrait-h); }
+  .hero h1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(var(--portrait-h) - 44px);
+    margin-bottom: 24px;
+  }
+}
+
+/* At 11px these no longer fit the narrow portrait column. */
+@media (max-width: 700px) {
+  .hero-portrait .portrait-index,
+  .hero-portrait figcaption { display: none; }
+  .topline { letter-spacing: .02em; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .hero-actions { align-items: flex-start; }
+}
+@media (max-width: 380px) {
+  .topline { padding: 0 10px; gap: 8px; letter-spacing: -.02em; }
 }

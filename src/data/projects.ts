@@ -62,6 +62,39 @@ export const projects: Project[] = [
   },
   {
     id: "02",
+    title: "FLOODNAV 2.0",
+    category: "Robotics / disaster resilience",
+    status: "ROBOTICS PLATFORM",
+    year: "2026",
+    summary: "A Raspberry Pi-oriented robotics platform with browser-based control and telemetry interfaces.",
+    overview: "FLOODNAV 2.0 brings a robotics platform together with a browser-based dashboard for control, camera viewing, location data, and system monitoring.",
+    problem: "Disaster-response environments can be difficult and potentially hazardous to assess directly. A remotely operated platform can give an operator access to camera feeds, location information, and device telemetry without requiring the operator to remain beside the robot.",
+    implementation: "The software uses a Python and Flask backend with an HTML, CSS, and JavaScript interface. Documented components include differential-drive motor commands, a watchdog that stops motors when commands become stale, OpenCV camera capture with MJPEG streaming, serial GPS input with NMEA parsing and coordinate conversion, and system telemetry for uptime, CPU temperature, and battery information.",
+    focus: "The dashboard also contains interface panels for LiDAR and YOLO-based object detection. A panel in the interface does not by itself confirm that a peripheral was connected or that a detection feature achieved validated field performance; those claims depend on the tested hardware configuration.",
+    proof: [
+      "Promising Technology for Disaster Resilience — 5th Robolution Manila: Robotics and Automation Competition 2026.",
+      "Documented software components include motor control, watchdog handling, MJPEG camera streaming, GPS/NMEA processing, and system telemetry."
+    ],
+    stack: [
+      "Python", "Flask", "HTML", "CSS", "JavaScript", "OpenCV",
+      "GPS / NMEA", "Raspberry Pi", "GPIO", "YOLO interface panels"
+    ],
+    media: [
+      {
+        src: "/portfolio-showcase/floodnav/media/received_1140611098589943.jpeg",
+        label: "Prototype",
+        alt: "FLOODNAV robotics prototype"
+      },
+      {
+        src: "/portfolio-showcase/floodnav/media/received_2359336298163003.mp4",
+        label: "Prototype video",
+        alt: "FLOODNAV prototype video",
+        kind: "video"
+      }
+    ]
+  },
+  {
+    id: "03",
     title: "Pocket Budget",
     category: "Mobile application development",
     status: "ANDROID APPLICATION",
@@ -92,39 +125,6 @@ export const projects: Project[] = [
         src: "/portfolio-showcase/pocket-budget/media/Wallets%20(4%205)@2x.png",
         label: "Wallets",
         alt: "Pocket Budget wallet and balance management"
-      }
-    ]
-  },
-  {
-    id: "03",
-    title: "FLOODNAV 2.0",
-    category: "Robotics / disaster resilience",
-    status: "ROBOTICS PLATFORM",
-    year: "2026",
-    summary: "A Raspberry Pi-oriented robotics platform with browser-based control and telemetry interfaces.",
-    overview: "FLOODNAV 2.0 brings a robotics platform together with a browser-based dashboard for control, camera viewing, location data, and system monitoring.",
-    problem: "Disaster-response environments can be difficult and potentially hazardous to assess directly. A remotely operated platform can give an operator access to camera feeds, location information, and device telemetry without requiring the operator to remain beside the robot.",
-    implementation: "The software uses a Python and Flask backend with an HTML, CSS, and JavaScript interface. Documented components include differential-drive motor commands, a watchdog that stops motors when commands become stale, OpenCV camera capture with MJPEG streaming, serial GPS input with NMEA parsing and coordinate conversion, and system telemetry for uptime, CPU temperature, and battery information.",
-    focus: "The dashboard also contains interface panels for LiDAR and YOLO-based object detection. A panel in the interface does not by itself confirm that a peripheral was connected or that a detection feature achieved validated field performance; those claims depend on the tested hardware configuration.",
-    proof: [
-      "Promising Technology for Disaster Resilience — 5th Robolution Manila: Robotics and Automation Competition 2026.",
-      "Documented software components include motor control, watchdog handling, MJPEG camera streaming, GPS/NMEA processing, and system telemetry."
-    ],
-    stack: [
-      "Python", "Flask", "HTML", "CSS", "JavaScript", "OpenCV",
-      "GPS / NMEA", "Raspberry Pi", "GPIO", "YOLO interface panels"
-    ],
-    media: [
-      {
-        src: "/portfolio-showcase/floodnav/media/received_1140611098589943.jpeg",
-        label: "Prototype",
-        alt: "FLOODNAV robotics prototype"
-      },
-      {
-        src: "/portfolio-showcase/floodnav/media/received_2359336298163003.mp4",
-        label: "Prototype video",
-        alt: "FLOODNAV prototype video",
-        kind: "video"
       }
     ]
   },

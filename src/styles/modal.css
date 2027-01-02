@@ -53,7 +53,7 @@
   background: #1b1d20;
 }
 .modal-heading { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.modal-heading > span { color: var(--orange); font-size: 8px; }
+.modal-heading > span { color: var(--orange); font-size: 11px; }
 .modal-heading > b {
   color: var(--white);
   font-family: 'Space Grotesk', Arial, sans-serif;
@@ -130,7 +130,7 @@
   overflow: hidden;
   background: rgb(12 13 15 / 92%);
   color: var(--orange-light);
-  font-size: 8px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -163,8 +163,8 @@
 .thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .7; }
 .thumbs button.selected img { opacity: 1; }
 .video-thumb { width: 100%; height: 100%; display: grid; place-items: center; color: var(--orange-light); font-size: 20px; }
-.thumb-number { position: absolute; bottom: 4px; left: 4px; padding: 3px 4px; background: rgb(12 13 15 / 88%); color: var(--white); font: 8px var(--mono); }
-.media-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; color: #92979e; font-size: 8px; }
+.thumb-number { position: absolute; bottom: 4px; left: 4px; padding: 3px 4px; background: rgb(12 13 15 / 88%); color: var(--white); font: 11px var(--mono); }
+.media-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; color: #92979e; font-size: 11px; }
 
 .modal-content {
   min-width: 0;
@@ -180,7 +180,7 @@
 .thumbs::-webkit-scrollbar-track { background: #1a1c20; }
 .modal-content::-webkit-scrollbar-thumb,
 .thumbs::-webkit-scrollbar-thumb { border: 2px solid #1a1c20; border-radius: 0; background: #62676e; }
-.modal-kicker { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; color: var(--orange); font-size: 8px; line-height: 1.6; }
+.modal-kicker { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; color: var(--orange); font-size: 11px; line-height: 1.6; }
 .modal-kicker span:first-child { color: #bdc1c6; }
 .modal-content h2 { margin: 19px 0 11px; color: var(--white); font-size: clamp(31px, 3.5vw, 50px); line-height: 1.02; letter-spacing: -.065em; overflow-wrap: anywhere; }
 .modal-summary { margin: 0 0 23px; color: #c5c8cc; font-size: 14px; line-height: 1.75; }
@@ -192,7 +192,7 @@
   border-bottom: 2px solid transparent;
   background: none;
   color: #a1a5ab;
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .1em;
   cursor: pointer;
   white-space: nowrap;
@@ -200,14 +200,14 @@
 .tab-switch button.active { border-bottom-color: var(--orange); color: var(--orange-light); }
 .detail-sections { padding-top: 7px; }
 .detail-block { padding: 17px 0; border-bottom: 1px solid var(--line); }
-.detail-block > span { color: var(--orange); font-size: 8px; }
+.detail-block > span { color: var(--orange); font-size: 11px; }
 .detail-block p,
 .detail-block li { color: #c3c6ca; font-size: 12px; line-height: 1.85; }
 .detail-block p { margin: 9px 0 0; }
 .detail-block ul { margin: 10px 0 0; padding-left: 18px; }
 .detail-block li + li { margin-top: 7px; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-.chips b { padding: 7px 9px; border: 1px solid #4b5056; color: #d0d3d7; font: 8px var(--mono); font-weight: 400; }
+.chips b { padding: 7px 9px; border: 1px solid #4b5056; color: #d0d3d7; font: 11px var(--mono); font-weight: 400; }
 
 .modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
 .modal-action {
@@ -217,7 +217,7 @@
   padding: 13px 15px;
   border: 1px solid var(--line-strong);
   color: #e8e9eb;
-  font: 9px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .08em;
   transition: background .18s ease, border-color .18s ease, color .18s ease;
 }

@@ -43,11 +43,11 @@
 }
 .index-stamp::before { top: -3px; left: -3px; border-top: 1px solid; border-left: 1px solid; }
 .index-stamp::after { right: -3px; bottom: -3px; border-right: 1px solid; border-bottom: 1px solid; }
-.index-stamp small { margin-top: 3px; font-size: 8px; letter-spacing: .1em; }
+.index-stamp small { margin-top: 3px; font-size: 11px; letter-spacing: .1em; }
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: stretch;
   gap: 18px;
 }
@@ -57,7 +57,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  grid-column: span 2;
+  grid-column: span 3;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -68,13 +68,8 @@
   isolation: isolate;
   transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.project-card:nth-child(4),
-.project-card:nth-child(5) { grid-column: span 3; }
-.project-card:nth-child(6) {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  min-height: 250px;
-}
+
+
 
 .project-card::before,
 .project-card::after {
@@ -107,14 +102,7 @@
   border-bottom: 1px solid var(--line);
   background: #141619;
 }
-.project-card:nth-child(6) .card-media {
-  flex: 0 0 38%;
-  width: 38%;
-  min-height: 250px;
-  aspect-ratio: auto;
-  border-right: 1px solid var(--line);
-  border-bottom: 0;
-}
+
 
 .card-media > img {
   display: block;
@@ -133,7 +121,7 @@
   padding: 7px 8px;
   background: rgb(12 13 15 / 88%);
   color: #f0f0ee;
-  font-size: 8px;
+  font-size: 11px;
 }
 .card-open {
   position: absolute;
@@ -170,11 +158,11 @@
   text-align: center;
 }
 .abstract-art > span { color: #aeb3b9; font: clamp(54px, 8vw, 100px) var(--mono); opacity: .42; }
-.abstract-art > b { color: var(--orange); font: 9px var(--mono); letter-spacing: .16em; }
-.abstract-art > i { color: #9da2a8; font: normal 8px var(--mono); letter-spacing: .1em; }
+.abstract-art > b { color: var(--orange); font: 11px var(--mono); letter-spacing: .16em; }
+.abstract-art > i { color: #9da2a8; font: normal 11px var(--mono); letter-spacing: .1em; }
 
 .card-body { min-width: 0; padding: 21px 22px 18px; }
-.project-card:nth-child(6) .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 4vw, 46px); }
+
 
 .card-meta {
   display: flex;
@@ -182,7 +170,7 @@
   justify-content: space-between;
   gap: 12px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.6;
   text-transform: uppercase;
 }
@@ -194,7 +182,7 @@
   gap: 7px;
   margin-top: 12px;
   color: #c3c6cb;
-  font: 8px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .08em;
 }
 .card-status::before { width: 6px; height: 6px; content: ""; background: var(--orange); }
@@ -217,7 +205,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--line);
   color: #989da3;
-  font-size: 8px;
+  font-size: 11px;
 }
 .card-foot span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card-foot span:last-child { flex: 0 0 auto; color: var(--orange); white-space: nowrap; }
@@ -227,24 +215,9 @@
 
 
 /* FIG. 06 uses the same banner-above-content card anatomy as every other project. */
-.project-card:nth-child(6) {
-  grid-column: 2 / span 4;
-  flex-direction: column;
-  min-height: 0;
-}
-.project-card:nth-child(6) .card-media {
-  flex: initial;
-  width: 100%;
-  min-height: 0;
-  aspect-ratio: 16 / 9;
-  border-right: 0;
-  border-bottom: 1px solid var(--line);
-}
-.project-card:nth-child(6) .card-body {
-  flex: initial;
-  display: block;
-  padding: 21px 22px 18px;
-}
+
+
+
 .card-id--bench {
   top: auto;
   right: auto;
@@ -260,3 +233,16 @@
   background: #f2f2e9;
   clip-path: inset(0 0 7% 0);
 }
+
+/* Flagship builds (first two in projects.ts) get half a row each. */
+@media (min-width: 1101px) {
+  .project-card:nth-child(-n + 2) { grid-column: span 6; }
+}
+.card-body { flex: 1; display: flex; flex-direction: column; }
+.card-status { align-self: flex-start; }
+.card-body > p { margin-bottom: 19px; }
+.card-foot { margin-top: auto; flex-wrap: wrap; }
+.card-foot span:first-child { white-space: normal; }
+/* Let the "no media" placeholder fit the small cards. */
+.card-media .abstract-art { min-height: 0; gap: 6px; padding: 8px; }
+.card-media .abstract-art > span { font-size: 42px; line-height: 1; }

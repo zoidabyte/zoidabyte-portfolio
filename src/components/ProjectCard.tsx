@@ -19,7 +19,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       <div className="card-media">
         {cardImage ? (
           <img
-            className={project.id === "02" && cardImage.label === "Safe to spend" ? "safe-to-spend-image" : undefined}
+            className={cardImage.label === "Safe to spend" ? "safe-to-spend-image" : undefined}
             src={cardImage.src}
             alt={cardImage.alt}
             loading="lazy"
