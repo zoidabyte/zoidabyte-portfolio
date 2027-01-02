@@ -52,7 +52,7 @@ const capabilityGroups: ToolGroup[] = [
 export function CapabilitiesSection() {
   return (
     <section className="capabilities section-wrap" id="capabilities">
-      <SectionLabel number="03">CAPABILITIES / TOOLING</SectionLabel>
+      <SectionLabel number="04">CAPABILITIES / TOOLING</SectionLabel>
       <div className="cap-grid">
         <h2>
           Tools are

@@ -5,6 +5,7 @@ import { Hero } from "./components/Hero";
 import { ProfileSection } from "./components/ProfileSection";
 import { ProjectGrid } from "./components/ProjectGrid";
 import { ProjectModal } from "./components/ProjectModal";
+import { RecognitionSection } from "./components/RecognitionSection";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { projects } from "./data/projects";
@@ -39,6 +40,7 @@ function App() {
         <Hero />
         <ProfileSection />
         <ProjectGrid projects={projects} onOpen={openProject} />
+        <RecognitionSection />
         <CapabilitiesSection />
         <ContactSection />
       </main>

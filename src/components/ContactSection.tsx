@@ -44,7 +44,7 @@ function ContactIcon({ name }: { name: ContactLink["icon"] }) {
 export function ContactSection() {
   return (
     <section className="contact section-wrap" id="contact">
-      <SectionLabel number="04">CONTACT / OPEN CHANNEL</SectionLabel>
+      <SectionLabel number="05">CONTACT / OPEN CHANNEL</SectionLabel>
       <div className="contact-panel">
         <div>
           <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
